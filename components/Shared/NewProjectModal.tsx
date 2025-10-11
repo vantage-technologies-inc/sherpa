@@ -53,6 +53,28 @@ const NewProjectModal = () => {
   const [projectName, setProjectName] = useState("");
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
 
+    async function onCreate() {
+    if (!projectName.trim()) return;
+    try {
+      const res = await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: projectName }),
+      });
+      if (res.ok) {
+        alert("Project created");
+        setProjectName("");
+        // ADD THIS LINE ↓
+  window.location.reload();
+      } else {
+        alert("Failed to create project");
+      }
+    } catch (e) {
+      alert("Network error");
+    }
+  }
+
+
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -68,7 +90,7 @@ const NewProjectModal = () => {
       <DialogTrigger asChild>
         <Button className="hidden md:flex bg-blue-600 hover:bg-blue-700">
           <Plus className="h-4 w-4 mr-2" />
-          New Project
+          New Project +
         </Button>
       </DialogTrigger>
 
@@ -261,7 +283,7 @@ const NewProjectModal = () => {
         </div>
 
         <DialogFooter className="sm:justify-start gap-2 mt-4">
-          <Button type="submit">Create</Button>
+          <Button type="button" onClick={onCreate}>Create</Button>
           <DialogClose asChild>
             <Button type="button" variant="secondary">
               Cancel

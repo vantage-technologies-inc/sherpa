@@ -6,7 +6,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Taskora - Project Management Dashboard UI Kit",
+  title: "Sherpa - Project Management Dashboard UI Kit",
   description: "A clean, modern Project Management Dashboard Ui kit",
 };
 

@@ -17,6 +17,7 @@ import {
   ContactRound,
   ChevronDown,
   ChevronUp,
+  Mountain,
 } from "lucide-react";
 import { useState } from "react";
 import { SearchModal } from "./search-modal";
@@ -124,13 +125,16 @@ export function Sidebar({ open, setOpen }: SidebarProps) {
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        {/* Sidebar header - fixed at top */}
+        {/* Sidebar header - Sherpa Branding */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-gray-200">
-          <Link href="/" className="flex items-center">
-            <div className="w-8 h-8 rounded-md bg-blue-600 flex items-center justify-center text-white font-bold mr-2">
-              T
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center text-white shadow-md">
+              <Mountain className="h-6 w-6" />
             </div>
-            <span className="text-xl font-semibold">Taskora</span>
+            <div className="flex flex-col">
+              <span className="text-xl font-bold text-gray-900">Sherpa</span>
+              <span className="text-[10px] text-gray-500 -mt-1">Project Management</span>
+            </div>
           </Link>
           <Button
             variant="ghost"
@@ -158,7 +162,7 @@ export function Sidebar({ open, setOpen }: SidebarProps) {
                 My Tasks
               </NavItem>
               <NavItem href="/kanban" icon={LayoutGrid}>
-                Kanban desk
+                Kanban Desk
               </NavItem>
               <NavItem href="/calendar" icon={Calendar}>
                 Calendar
@@ -213,7 +217,7 @@ export function Sidebar({ open, setOpen }: SidebarProps) {
                   className="w-full justify-start mt-2 text-xs text-gray-500"
                   onClick={() => setShowAllProjects(!showAllProjects)}
                 >
-                  {showAllProjects ? "Less all project" : "See all project"}
+                  {showAllProjects ? "Show Less" : "Show More"}
                   {showAllProjects ? (
                     <ChevronUp className="h-3 w-3 ml-auto" />
                   ) : (
@@ -256,7 +260,7 @@ export function Sidebar({ open, setOpen }: SidebarProps) {
                   className="w-full justify-start mt-2 text-xs text-gray-500"
                   onClick={() => setShowAllMessage(!showAllMessage)}
                 >
-                  {showAllMessage ? "Less all message" : "See all message"}
+                  {showAllMessage ? "Show Less" : "Show More"}
                   {showAllMessage ? (
                     <ChevronUp className="h-3 w-3 ml-auto" />
                   ) : (
@@ -299,7 +303,7 @@ function NavItem({
     <Link
       href={href}
       className={cn(
-        "flex items-center px-3 py-2 text-sm font-medium rounded-md",
+        "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
         isActive
           ? "bg-blue-50 text-blue-700"
           : "text-gray-700 hover:bg-gray-100"
@@ -328,7 +332,7 @@ function ProjectItem({ name, href, color, status }: ProjectItemProps) {
   return (
     <Link
       href={href}
-      className="flex items-center px-3 py-2 text-sm rounded-md hover:bg-gray-100"
+      className="flex items-center px-3 py-2 text-sm rounded-md hover:bg-gray-100 transition-colors"
     >
       <span className={`h-2 w-2 rounded-full ${color} mr-3`} />
       <span className="text-gray-700">{name}</span>
@@ -366,7 +370,7 @@ function MessageItem({
   return (
     <Link
       href="/messages"
-      className="flex items-center px-3 py-2 rounded-md hover:bg-gray-100"
+      className="flex items-center px-3 py-2 rounded-md hover:bg-gray-100 transition-colors"
     >
       <Avatar className="h-8 w-8 mr-3">
         <AvatarImage src={avatar || "/placeholder.svg"} alt={name} />
